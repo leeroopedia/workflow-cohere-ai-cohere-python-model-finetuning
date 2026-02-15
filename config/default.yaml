@@ -1,0 +1,59 @@
+# Default configuration for Cohere model fine-tuning
+#
+# Copy this file and modify for your specific use case.
+
+# Dataset configuration
+dataset:
+  name: "my-finetuning-dataset"
+  # Dataset type. Options:
+  #   - chat-finetune-input        (for chat models)
+  #   - single-label-classification-finetune-input
+  #   - reranker-finetune-input
+  type: "chat-finetune-input"
+  # Path to training data file (JSONL format)
+  train_file: "data/train.jsonl"
+  # Optional path to evaluation data file
+  eval_file: null
+  # Whether to skip malformed rows instead of failing
+  skip_malformed_input: true
+
+# Model configuration
+model:
+  # Display name for the fine-tuned model
+  name: "my-finetuned-model"
+  # Base model type. Options:
+  #   - BASE_TYPE_CHAT
+  #   - BASE_TYPE_GENERATIVE
+  #   - BASE_TYPE_CLASSIFICATION
+  #   - BASE_TYPE_RERANK
+  base_type: "BASE_TYPE_CHAT"
+
+# Hyperparameters (all optional - Cohere uses sensible defaults)
+hyperparameters:
+  train_epochs: 3
+  learning_rate: null
+  train_batch_size: null
+  early_stopping_patience: 6
+  early_stopping_threshold: 0.01
+  # LoRA configuration
+  lora_rank: null
+  lora_alpha: null
+  # LoRA target modules. Options:
+  #   - LORA_TARGET_MODULES_QV       (query + value)
+  #   - LORA_TARGET_MODULES_QKVO     (query + key + value + output)
+  #   - LORA_TARGET_MODULES_QKVO_FFN (all attention + feed-forward)
+  lora_target_modules: null
+
+# Weights & Biases integration (optional)
+wandb:
+  enabled: false
+  api_key: null
+  project: null
+  entity: null
+
+# Monitoring configuration
+monitoring:
+  # How often to poll for status updates (seconds)
+  poll_interval: 30
+  # Maximum time to wait for training to complete (seconds, null = unlimited)
+  timeout: null
